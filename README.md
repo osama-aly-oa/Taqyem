@@ -14,7 +14,7 @@
 
 ## Video Demo
 
-[![Watch the Taqyem video demo on YouTube](https://i.ytimg.com/vi/8d3A8DFd4U4/maxresdefault.jpg)](https://youtu.be/8d3A8DFd4U4)
+[![Taqyem landing page — watch the video demo](frontend/docs/screenshots/Landing-page.png)](https://youtu.be/8d3A8DFd4U4)
 
 [Watch the demo on YouTube](https://youtu.be/8d3A8DFd4U4)
 
