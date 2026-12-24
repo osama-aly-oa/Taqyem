@@ -14,9 +14,9 @@
 
 ## Video Demo
 
-[![Watch the Taqyem video demo on YouTube](https://img.youtube.com/vi/x0im-NHqsu4/hqdefault.jpg)](https://youtu.be/x0im-NHqsu4)
+[![Watch the Taqyem video demo on YouTube](https://i.ytimg.com/vi/8d3A8DFd4U4/sddefault.jpg)](https://youtu.be/8d3A8DFd4U4)
 
-[Watch the demo on YouTube](https://youtu.be/x0im-NHqsu4)
+[Watch the demo on YouTube](https://youtu.be/8d3A8DFd4U4)
 
 ## Overview
 
