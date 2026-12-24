@@ -1,0 +1,220 @@
+@import "tailwindcss";
+
+:root {
+  /* ===============================
+     Brand Colors
+  =============================== */
+  /* Dusty Mauve Signature */
+  --primary: 340 18% 42%;
+  --primary-hover: 340 20% 34%;
+  --primary-soft: 340 15% 95%;
+  /* Muted Stone Accent */
+  --accent: 340 12% 58%;
+
+  /* ===============================
+     Surfaces
+  =============================== */
+  /* Neutral Background (Eye Comfort) */
+  --background: 240 4% 97%;
+  /* Cards */
+  --surface: 0 0% 100%;
+  /* Borders */
+  --border: 240 5% 90%;
+
+  /* ===============================
+     Typography
+  =============================== */
+  --heading: 240 6% 18%;
+  --body: 240 4% 38%;
+  --muted: 240 3% 58%;
+
+  /* ===============================
+     Semantic Colors
+  =============================== */
+  --success: 150 22% 40%;
+  --warning: 40 35% 50%;
+  --danger: 355 35% 50%;
+}
+
+/* ==========================================
+                DARK MODE
+========================================== */
+.dark {
+  /* Brand */
+  --primary: 340 22% 68%;
+  --primary-hover: 340 24% 60%;
+  --primary-soft: 340 12% 18%;
+  --accent: 340 10% 60%;
+
+  /* Surfaces */
+  --background: 240 6% 10%;
+  --surface: 240 6% 14%;
+  --border: 240 5% 20%;
+
+  /* Typography */
+  --heading: 240 6% 94%;
+  --body: 240 4% 78%;
+  --muted: 240 3% 58%;
+
+  /* Semantic */
+  --success: 150 20% 55%;
+  --warning: 40 30% 60%;
+  --danger: 355 32% 62%;
+}
+
+/* ==========================================
+                TAILWIND THEME
+========================================== */
+@theme {
+  --color-primary: hsl(var(--primary));
+  --color-primary-hover: hsl(var(--primary-hover));
+  --color-primary-soft: hsl(var(--primary-soft));
+  --color-accent: hsl(var(--accent));
+
+  --color-background: hsl(var(--background));
+  --color-surface: hsl(var(--surface));
+  --color-border: hsl(var(--border));
+
+  --color-heading: hsl(var(--heading));
+  --color-body: hsl(var(--body));
+  --color-muted: hsl(var(--muted));
+
+  --color-success: hsl(var(--success));
+  --color-warning: hsl(var(--warning));
+  --color-danger: hsl(var(--danger));
+
+  --font-sans: "Source Sans 3", "IBM Plex Sans Arabic", ui-sans-serif, sans-serif;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+
+  /* Radius */
+  --radius-card: 12px;
+  --radius-button: 10px;
+  --radius-input: 10px;
+  --radius-dialog: 16px;
+
+  /* Shadows */
+  --shadow-soft: 0 8px 28px rgba(20, 20, 25, 0.05);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 8px 20px rgba(0, 0, 0, 0.05);
+}
+
+/* ==========================================
+                BASE
+========================================== */
+@layer base {
+  html {
+    color-scheme: light;
+  }
+  .dark {
+    color-scheme: dark;
+  }
+  body {
+    background-color: var(--color-background);
+    background-image:
+      radial-gradient(ellipse 80% 50% at 0% 0%, hsl(var(--primary) / 0.05), transparent 55%),
+      radial-gradient(ellipse 60% 40% at 100% 0%, hsl(240 8% 70% / 0.08), transparent 50%);
+    background-attachment: fixed;
+    color: var(--color-body);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition:
+      background-color 0.25s ease,
+      color 0.25s ease;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    color: var(--color-heading);
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    transition: color 0.25s ease;
+  }
+}
+
+@utility font-display {
+  font-family: var(--font-display);
+}
+
+/* AI Generate — flashy, but dialed one notch softer to sit nearer the UI */
+.ai-brand-icon {
+  display: inline-block;
+  filter: drop-shadow(0 0 0.28rem rgba(180, 80, 255, 0.35));
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.ai-generate-btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: linear-gradient(
+    115deg,
+    #6b2fd6 0%,
+    #8f3dff 40%,
+    #c44dff 72%,
+    #e078c8 100%
+  );
+  color: #fff;
+  box-shadow:
+    0 0 0 1px rgba(140, 60, 220, 0.18),
+    0 6px 16px rgba(110, 40, 180, 0.28),
+    0 0 18px rgba(190, 80, 255, 0.18);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    filter 0.2s ease;
+}
+
+.ai-generate-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    110deg,
+    transparent 25%,
+    rgba(255, 255, 255, 0.22) 48%,
+    transparent 72%
+  );
+  transform: translateX(-120%);
+  animation: ai-shimmer 3.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.ai-generate-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: saturate(1.06) brightness(1.03);
+  box-shadow:
+    0 0 0 1px rgba(200, 120, 255, 0.22),
+    0 8px 20px rgba(120, 50, 200, 0.34),
+    0 0 24px rgba(210, 100, 255, 0.26);
+}
+
+.ai-generate-btn:hover:not(:disabled) .ai-brand-icon {
+  transform: scale(1.06) rotate(-4deg);
+  filter: drop-shadow(0 0 0.45rem rgba(255, 160, 255, 0.55));
+}
+
+.ai-generate-btn:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
+.ai-generate-btn:disabled {
+  opacity: 0.55;
+}
+
+@keyframes ai-shimmer {
+  0%,
+  60% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(120%);
+  }
+}
+
