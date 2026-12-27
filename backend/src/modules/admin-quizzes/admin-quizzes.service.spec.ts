@@ -5,7 +5,8 @@ import {
 } from '@nestjs/common';
 import { QuestionType, QuizStatus } from '@prisma/client';
 import { AdminQuizzesService } from './admin-quizzes.service';
-import { ATTEMPT_LOCK_MESSAGE } from './dto/update-admin-quiz.dto';
+import { validateSync } from 'class-validator';
+import { ATTEMPT_LOCK_MESSAGE, UpdateAdminQuizDto } from './dto/update-admin-quiz.dto';
 
 const publishableQuizId = '22222222-2222-2222-2222-222222222222';
 const invalidQuizId = '33333333-3333-3333-3333-333333333333';
@@ -264,6 +265,39 @@ describe('AdminQuizzesService', () => {
   });
 
   describe('updateQuiz', () => {
+    it.each([
+      { openDate: '2026-06-01T11:00:00Z' },
+      { closesAt: '2026-06-01T09:00:00Z' },
+      { openDate: 'invalid' },
+      { openDate: '2026-06-01T12:00:00Z', closesAt: '2026-06-01T11:00:00Z' },
+    ])('rejects invalid schedule updates before writing: %j', async (patch) => {
+      const { service, prisma } = createService();
+      prisma.attempt.count.mockResolvedValue(0);
+      prisma.quiz.findUnique.mockResolvedValue({
+        openDate: new Date('2026-06-01T10:00:00Z'),
+        closesAt: new Date('2026-06-01T11:00:00Z'),
+      });
+      await expect(service.updateQuiz('draft', patch)).rejects.toThrow(
+        BadRequestException,
+      );
+      expect(prisma.quiz.update).not.toHaveBeenCalled();
+    });
+
+    it.each([
+      { passScore: -1 },
+      { passScore: 101 },
+      { openDate: null },
+      { closesAt: '2026-02-30T11:00:00Z' },
+    ])('rejects an invalid PATCH body: %j', (patch) => {
+      const dto = Object.assign(new UpdateAdminQuizDto(), patch);
+      expect(validateSync(dto)).not.toHaveLength(0);
+    });
+
+    it.each([0, 100, null])('accepts passScore %j', (passScore) => {
+      const dto = Object.assign(new UpdateAdminQuizDto(), { passScore });
+      expect(validateSync(dto)).toHaveLength(0);
+    });
+
     it('blocks structural edits when attempts exist', async () => {
       const { service, prisma } = createService();
       prisma.attempt.count.mockResolvedValue(1);

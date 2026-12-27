@@ -8,6 +8,7 @@ import {
   useGetAdminQuizByIdQuery,
   usePublishQuizMutation,
 } from '../adminQuizzesApi';
+import { invitationSummary, localMinute, quizInstant } from '../quizForm';
 
 const STEPS = [
   { id: 'basics', label: 'Basics' },
@@ -28,8 +29,8 @@ function defaultForm() {
     description: '',
     instructions: '',
     duration: 60,
-    openDate: now.toISOString().slice(0, 16),
-    closesAt: future.toISOString().slice(0, 16),
+    openDate: localMinute(now),
+    closesAt: localMinute(future),
     passScore: 70,
     integrityThreshold: 5,
     resultsPolicy: 'AFTER_CLOSE',
@@ -97,7 +98,13 @@ export default function LaunchQuizWizardPage() {
       setErrorMsg('Open date and close date are required');
       return;
     }
-    if (new Date(formData.openDate) >= new Date(formData.closesAt)) {
+    const openDate = quizInstant(formData.openDate);
+    const closesAt = quizInstant(formData.closesAt);
+    if (!openDate || !closesAt) {
+      setErrorMsg('Choose valid dates and times in your local time zone.');
+      return;
+    }
+    if (new Date(openDate) >= new Date(closesAt)) {
       setErrorMsg('Open date must be before close date');
       return;
     }
@@ -108,8 +115,8 @@ export default function LaunchQuizWizardPage() {
         description: formData.description.trim() || undefined,
         instructions: formData.instructions.trim() || undefined,
         duration: Number(formData.duration) || 60,
-        openDate: new Date(formData.openDate).toISOString(),
-        closesAt: new Date(formData.closesAt).toISOString(),
+        openDate,
+        closesAt,
         passScore: formData.passScore !== '' ? Number(formData.passScore) : null,
         integrityThreshold: Number(formData.integrityThreshold) || 5,
         resultsPolicy: formData.resultsPolicy || 'AFTER_CLOSE',
@@ -484,8 +491,7 @@ export default function LaunchQuizWizardPage() {
             <p className="text-muted text-xs">{parsedEmails.length} email(s) ready</p>
             {inviteResult ? (
               <div className="border-border bg-background rounded-button border px-3 py-2 text-sm">
-                Sent {inviteResult.sent ?? 0} · Failed {inviteResult.failed ?? 0} · Duplicates{' '}
-                {inviteResult.duplicates ?? 0}
+                {invitationSummary(inviteResult)}
                 {inviteResult.deliveryMode === 'simulated' ? (
                   <span className="text-muted"> · Simulated email — copy links from Access</span>
                 ) : null}

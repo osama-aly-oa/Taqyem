@@ -4,6 +4,7 @@ import {
   useCreateQuizMutation,
   useUpdateQuizMutation,
 } from '../adminQuizzesApi';
+import { localMinute, quizInstant } from '../quizForm';
 
 const fieldClass =
   'border-border bg-background text-heading placeholder:text-muted focus:border-primary focus:ring-primary/20 w-full rounded-input border px-3.5 py-2.5 text-sm outline-none focus:ring-2 disabled:cursor-not-allowed disabled:opacity-50';
@@ -17,8 +18,8 @@ function buildInitialForm(quiz) {
       description: quiz.description || '',
       instructions: quiz.instructions || '',
       duration: quiz.duration ?? 60,
-      openDate: quiz.openDate ? quiz.openDate.slice(0, 16) : '',
-      closesAt: quiz.closesAt ? quiz.closesAt.slice(0, 16) : '',
+      openDate: localMinute(quiz.openDate),
+      closesAt: localMinute(quiz.closesAt),
       passScore:
         quiz.passScore !== null && quiz.passScore !== undefined ? quiz.passScore : '',
       integrityThreshold: quiz.integrityThreshold ?? 5,
@@ -33,8 +34,8 @@ function buildInitialForm(quiz) {
     description: '',
     instructions: '',
     duration: 60,
-    openDate: now.toISOString().slice(0, 16),
-    closesAt: future.toISOString().slice(0, 16),
+    openDate: localMinute(now),
+    closesAt: localMinute(future),
     passScore: 70,
     integrityThreshold: 5,
     resultsPolicy: 'AFTER_CLOSE',
@@ -66,7 +67,13 @@ function QuizDetailForm({ quiz, onClose, onCreated }) {
       setErrorMsg('Open date and close date are required');
       return;
     }
-    if (new Date(formData.openDate) >= new Date(formData.closesAt)) {
+    const openDate = quizInstant(formData.openDate, quiz?.openDate);
+    const closesAt = quizInstant(formData.closesAt, quiz?.closesAt);
+    if (!openDate || !closesAt) {
+      setErrorMsg('Choose valid dates and times in your local time zone.');
+      return;
+    }
+    if (new Date(openDate) >= new Date(closesAt)) {
       setErrorMsg('Open date must be before close date');
       return;
     }
@@ -76,8 +83,8 @@ function QuizDetailForm({ quiz, onClose, onCreated }) {
       description: formData.description.trim() || undefined,
       instructions: formData.instructions.trim() || undefined,
       duration: Number(formData.duration) || 60,
-      openDate: new Date(formData.openDate).toISOString(),
-      closesAt: new Date(formData.closesAt).toISOString(),
+      openDate,
+      closesAt,
       passScore: formData.passScore !== '' ? Number(formData.passScore) : null,
       integrityThreshold: Number(formData.integrityThreshold) || 5,
       resultsPolicy: formData.resultsPolicy || 'AFTER_CLOSE',

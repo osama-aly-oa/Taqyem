@@ -4,6 +4,8 @@ import {
   IsNumber,
   IsOptional,
   IsString,
+  IsISO8601,
+  ValidateIf,
   Max,
   Min,
 } from 'class-validator';
@@ -32,16 +34,18 @@ export class UpdateAdminQuizDto {
   @Min(1)
   duration?: number;
 
-  @IsOptional()
-  @IsString()
+  @ValidateIf((_, value) => value !== undefined)
+  @IsISO8601({ strict: true })
   openDate?: string;
 
-  @IsOptional()
-  @IsString()
+  @ValidateIf((_, value) => value !== undefined)
+  @IsISO8601({ strict: true })
   closesAt?: string;
 
   @IsOptional()
   @IsNumber()
+  @Min(0)
+  @Max(100)
   passScore?: number | null;
 
   @IsOptional()

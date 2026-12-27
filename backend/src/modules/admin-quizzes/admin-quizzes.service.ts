@@ -99,10 +99,7 @@ export class AdminQuizzesService {
     );
   }
 
-  async createQuiz(dto: CreateAdminQuizDto): Promise<AdminQuizDto> {
-    const openDate = new Date(dto.openDate);
-    const closesAt = new Date(dto.closesAt);
-
+  private validateSchedule(openDate: Date, closesAt: Date): void {
     if (isNaN(openDate.getTime()) || isNaN(closesAt.getTime())) {
       throw new BadRequestException('Invalid openDate or closesAt format');
     }
@@ -110,6 +107,13 @@ export class AdminQuizzesService {
     if (openDate >= closesAt) {
       throw new BadRequestException('openDate must be before closesAt');
     }
+  }
+
+  async createQuiz(dto: CreateAdminQuizDto): Promise<AdminQuizDto> {
+    const openDate = new Date(dto.openDate);
+    const closesAt = new Date(dto.closesAt);
+
+    this.validateSchedule(openDate, closesAt);
 
     const created = await this.prisma.quiz.create({
       data: {
@@ -300,6 +304,12 @@ export class AdminQuizzesService {
     });
     if (!existing) {
       throw new NotFoundException('Quiz not found');
+    }
+    if (dto.openDate !== undefined || dto.closesAt !== undefined) {
+      this.validateSchedule(
+        dto.openDate === undefined ? existing.openDate : new Date(dto.openDate),
+        dto.closesAt === undefined ? existing.closesAt : new Date(dto.closesAt),
+      );
     }
     await this.prisma.quiz.update({ where: { id: quizId }, data });
 
