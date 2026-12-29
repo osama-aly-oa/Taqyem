@@ -10,7 +10,9 @@
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)
 ![Prisma](https://img.shields.io/badge/Prisma-ORM-2D3748?logo=prisma&logoColor=white)
 
-[Watch the demo](https://youtu.be/8d3A8DFd4U4) · [Engineering decisions](#engineering-decisions) · [Run locally](#getting-started)
+[![Taqyem preview showing quiz creation, an invitation, a timed attempt and results](docs/demo/Taqyem_Preview.gif)](https://cdn.jsdelivr.net/gh/osama-aly-oa/Taqyem@b7fa5b2d2f49787e48a064f1942aed557e66e6ed/docs/demo/Taqyem_Demo.mp4)
+
+[**Watch demo**](https://cdn.jsdelivr.net/gh/osama-aly-oa/Taqyem@b7fa5b2d2f49787e48a064f1942aed557e66e6ed/docs/demo/Taqyem_Demo.mp4) (4:30) · [Engineering decisions](#engineering-decisions) · [Run locally](#getting-started)
 
 </div>
 
